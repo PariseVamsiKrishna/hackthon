@@ -1,0 +1,45 @@
+
+{
+  "name": "quiz_questions",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["quiz_id", "question", "type", "answer"],
+        "properties": {
+          "quiz_id": {
+            "bsonType": "string",
+            "description": "ID of the quiz this question belongs to"
+          },
+          "question": {
+            "bsonType": "string",
+            "description": "The question text"
+          },
+          "type": {
+            "bsonType": "string",
+            "enum": ["mcq", "tf"],
+            "description": "Question type: multiple choice or true/false"
+          },
+          "options": {
+            "bsonType": "array",
+            "description": "Answer options for MCQ questions",
+            "items": {
+              "bsonType": "string"
+            }
+          },
+          "answer": {
+            "bsonType": "string",
+            "description": "Correct answer"
+          },
+          "explanation": {
+            "bsonType": "string",
+            "description": "Explanation for the correct answer"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

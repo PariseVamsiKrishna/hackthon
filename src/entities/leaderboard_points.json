@@ -1,0 +1,40 @@
+
+{
+  "name": "leaderboard_points",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["user_id", "points", "updated_at"],
+        "properties": {
+          "user_id": {
+            "bsonType": "string",
+            "description": "ID of the user"
+          },
+          "points": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Total points earned"
+          },
+          "course_id": {
+            "bsonType": "string",
+            "description": "Course-specific points (optional)"
+          },
+          "source": {
+            "bsonType": "string",
+            "enum": ["assignment", "quiz", "participation", "bonus"],
+            "description": "Source of points"
+          },
+          "updated_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Points last update timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

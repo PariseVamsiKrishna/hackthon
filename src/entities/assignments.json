@@ -1,0 +1,58 @@
+
+{
+  "name": "assignments",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["course_id", "title", "description", "due_at", "max_score", "created_at"],
+        "properties": {
+          "course_id": {
+            "bsonType": "string",
+            "description": "ID of the course this assignment belongs to"
+          },
+          "title": {
+            "bsonType": "string",
+            "description": "Assignment title"
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Assignment description and instructions"
+          },
+          "due_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Assignment due date and time"
+          },
+          "attachment_url": {
+            "bsonType": "string",
+            "description": "PDF attachment URL uploaded by teacher"
+          },
+          "max_score": {
+            "bsonType": "number",
+            "minimum": 1,
+            "description": "Maximum possible score for this assignment"
+          },
+          "weight": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Assignment weight in final grade calculation"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Assignment creation timestamp"
+          },
+          "updated_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Assignment last update timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

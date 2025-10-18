@@ -1,0 +1,46 @@
+
+{
+  "name": "submissions",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["assignment_id", "student_id", "submitted_at", "graded"],
+        "properties": {
+          "assignment_id": {
+            "bsonType": "string",
+            "description": "ID of the assignment being submitted"
+          },
+          "student_id": {
+            "bsonType": "string",
+            "description": "ID of the student submitting"
+          },
+          "file_url": {
+            "bsonType": "string",
+            "description": "PDF submission file URL"
+          },
+          "notes": {
+            "bsonType": "string",
+            "description": "Student's submission notes"
+          },
+          "submitted_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Submission timestamp"
+          },
+          "graded": {
+            "bsonType": "bool",
+            "description": "Whether this submission has been graded"
+          },
+          "late_submission": {
+            "bsonType": "bool",
+            "description": "Whether this was submitted after due date"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

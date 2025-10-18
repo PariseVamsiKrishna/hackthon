@@ -1,0 +1,39 @@
+
+{
+  "name": "grades",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["submission_id", "score", "graded_by", "graded_at"],
+        "properties": {
+          "submission_id": {
+            "bsonType": "string",
+            "description": "ID of the submission being graded"
+          },
+          "score": {
+            "bsonType": "number",
+            "minimum": 0,
+            "description": "Score awarded for this submission"
+          },
+          "feedback": {
+            "bsonType": "string",
+            "description": "Teacher's feedback on the submission"
+          },
+          "graded_by": {
+            "bsonType": "string",
+            "description": "ID of the teacher who graded this submission"
+          },
+          "graded_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Grading timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

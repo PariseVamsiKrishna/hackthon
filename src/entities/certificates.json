@@ -1,0 +1,42 @@
+
+{
+  "name": "certificates",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["course_id", "student_id", "verify_token", "issued_at"],
+        "properties": {
+          "course_id": {
+            "bsonType": "string",
+            "description": "ID of the completed course"
+          },
+          "student_id": {
+            "bsonType": "string",
+            "description": "ID of the student who earned the certificate"
+          },
+          "pdf_url": {
+            "bsonType": "string",
+            "description": "URL to the certificate PDF"
+          },
+          "qr_code_url": {
+            "bsonType": "string",
+            "description": "URL to the QR code image"
+          },
+          "verify_token": {
+            "bsonType": "string",
+            "description": "Unique verification token"
+          },
+          "issued_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Certificate issue timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

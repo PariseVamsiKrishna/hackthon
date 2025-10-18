@@ -1,0 +1,39 @@
+
+{
+  "name": "badges",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["user_id", "badge_type", "awarded_at"],
+        "properties": {
+          "user_id": {
+            "bsonType": "string",
+            "description": "ID of the user who earned the badge"
+          },
+          "badge_type": {
+            "bsonType": "string",
+            "enum": ["top_scorer", "consistent_learner", "fast_finisher", "course_complete", "quiz_master"],
+            "description": "Type of badge earned"
+          },
+          "course_id": {
+            "bsonType": "string",
+            "description": "Course related to the badge (if applicable)"
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Badge description"
+          },
+          "awarded_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Badge award timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

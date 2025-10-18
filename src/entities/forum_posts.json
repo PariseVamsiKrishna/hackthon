@@ -1,0 +1,51 @@
+
+{
+  "name": "forum_posts",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["course_id", "user_id", "content", "created_at"],
+        "properties": {
+          "course_id": {
+            "bsonType": "string",
+            "description": "ID of the course this post belongs to"
+          },
+          "user_id": {
+            "bsonType": "string",
+            "description": "ID of the user who created the post"
+          },
+          "content": {
+            "bsonType": "string",
+            "description": "Post content"
+          },
+          "title": {
+            "bsonType": "string",
+            "description": "Post title (for main posts)"
+          },
+          "parent_id": {
+            "bsonType": "string",
+            "description": "ID of parent post (for replies)"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Post creation timestamp"
+          },
+          "updated_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Post last update timestamp"
+          },
+          "moderated": {
+            "bsonType": "bool",
+            "description": "Whether the post has been moderated"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

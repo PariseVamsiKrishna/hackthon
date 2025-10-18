@@ -1,0 +1,68 @@
+
+{
+  "name": "courses",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["teacher_id", "title", "description", "duration", "status", "created_at", "updated_at"],
+        "properties": {
+          "teacher_id": {
+            "bsonType": "string",
+            "description": "ID of the teacher who created the course"
+          },
+          "title": {
+            "bsonType": "string",
+            "description": "Course title"
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Course description"
+          },
+          "duration": {
+            "bsonType": "string",
+            "description": "Course duration (e.g., '8 weeks')"
+          },
+          "cover_url": {
+            "bsonType": "string",
+            "description": "Course cover image URL"
+          },
+          "video_url": {
+            "bsonType": "string",
+            "description": "Course video URL uploaded by teacher"
+          },
+          "materials": {
+            "bsonType": "array",
+            "description": "Course materials and resources",
+            "items": {
+              "bsonType": "object",
+              "properties": {
+                "title": {"bsonType": "string"},
+                "type": {"bsonType": "string"},
+                "url": {"bsonType": "string"}
+              }
+            }
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["draft", "published", "archived"],
+            "description": "Course status"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Course creation timestamp"
+          },
+          "updated_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Course last update timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

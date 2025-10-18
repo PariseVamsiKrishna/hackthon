@@ -1,0 +1,46 @@
+
+{
+  "name": "quizzes",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["course_id", "title", "created_at"],
+        "properties": {
+          "course_id": {
+            "bsonType": "string",
+            "description": "ID of the course this quiz belongs to"
+          },
+          "title": {
+            "bsonType": "string",
+            "description": "Quiz title"
+          },
+          "description": {
+            "bsonType": "string",
+            "description": "Quiz description"
+          },
+          "ai_generated": {
+            "bsonType": "bool",
+            "description": "Whether the quiz was AI-generated"
+          },
+          "source_content": {
+            "bsonType": "string",
+            "description": "Source content used for AI generation"
+          },
+          "time_limit": {
+            "bsonType": "number",
+            "description": "Time limit in minutes"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Quiz creation timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

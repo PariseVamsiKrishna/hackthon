@@ -1,0 +1,47 @@
+
+{
+  "name": "notifications",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["user_id", "type", "created_at"],
+        "properties": {
+          "user_id": {
+            "bsonType": "string",
+            "description": "ID of the user receiving the notification"
+          },
+          "type": {
+            "bsonType": "string",
+            "enum": ["assignment_created", "grade_posted", "forum_reply", "course_update", "badge_earned"],
+            "description": "Type of notification"
+          },
+          "title": {
+            "bsonType": "string",
+            "description": "Notification title"
+          },
+          "message": {
+            "bsonType": "string",
+            "description": "Notification message"
+          },
+          "payload": {
+            "bsonType": "object",
+            "description": "Additional notification data"
+          },
+          "read": {
+            "bsonType": "bool",
+            "description": "Whether the notification has been read"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Notification creation timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

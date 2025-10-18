@@ -1,0 +1,52 @@
+
+{
+  "name": "enrollments",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["course_id", "student_id", "status", "progress", "enrolled_at"],
+        "properties": {
+          "course_id": {
+            "bsonType": "string",
+            "description": "ID of the enrolled course"
+          },
+          "student_id": {
+            "bsonType": "string",
+            "description": "ID of the enrolled student"
+          },
+          "status": {
+            "bsonType": "string",
+            "enum": ["active", "completed", "dropped"],
+            "description": "Enrollment status"
+          },
+          "progress": {
+            "bsonType": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Course completion progress percentage"
+          },
+          "video_progress": {
+            "bsonType": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Video watching progress percentage"
+          },
+          "enrolled_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Enrollment timestamp"
+          },
+          "completed_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Course completion timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}

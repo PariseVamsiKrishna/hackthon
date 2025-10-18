@@ -1,0 +1,52 @@
+
+{
+  "name": "profiles",
+  "options": {
+    "validator": {
+      "$jsonSchema": {
+        "bsonType": "object",
+        "required": ["user_id", "register_number", "full_name", "role", "created_at", "updated_at"],
+        "properties": {
+          "user_id": {
+            "bsonType": "string",
+            "description": "User ID linked to authentication system"
+          },
+          "register_number": {
+            "bsonType": "string",
+            "description": "Unique registration number for the user"
+          },
+          "full_name": {
+            "bsonType": "string",
+            "description": "User's full name"
+          },
+          "role": {
+            "bsonType": "string",
+            "enum": ["student", "teacher"],
+            "description": "User role in the system"
+          },
+          "avatar_url": {
+            "bsonType": "string",
+            "description": "User avatar image URL"
+          },
+          "bio": {
+            "bsonType": "string",
+            "description": "User biography or description"
+          },
+          "created_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Profile creation timestamp"
+          },
+          "updated_at": {
+            "bsonType": "string",
+            "title": "datetime",
+            "description": "Profile last update timestamp"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "validationLevel": "moderate",
+    "validationAction": "warn"
+  }
+}
